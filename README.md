@@ -5,7 +5,7 @@ A prototype that tracks each **Order** through its **Product**'s **Route** of **
 - One-page summary (requirements, spec, design, user manual, how AI was used): [docs/SUMMARY.md](docs/SUMMARY.md)
 - Vocabulary: [GLOSSARY.md](GLOSSARY.md) · Architecture decision: [docs/adr/0001-django-rest-and-nextjs.md](docs/adr/0001-django-rest-and-nextjs.md)
 - Full spec and tickets: [.scratch/manufacturing-tracking/](.scratch/manufacturing-tracking/spec.md)
-- Built with Claude Code and the [mattpocock/skills](https://github.com/mattpocock/skills) engineering skills (installed locally, not committed). `CLAUDE.md` and `docs/agents/` are the project's instructions for those agents.
+- Built with Claude Code and the [mattpocock/skills](https://github.com/mattpocock/skills) engineering skills; see [How AI tools were used](docs/SUMMARY.md#6-how-ai-tools-were-used).
 
 ## Stack
 
