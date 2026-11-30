@@ -6,3 +6,8 @@ backend/staticfiles/
 node_modules/
 .next/
 .env
+
+# AI agent skills (installed locally, not part of the deliverable)
+.claude/
+.agents/
+skills-lock.json
