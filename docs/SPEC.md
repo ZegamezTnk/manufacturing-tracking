@@ -1,9 +1,6 @@
 # Spec: Manufacturing Tracking prototype
 
-Status: ready-for-agent
-
-Design canvas: https://claude.ai/artifact/A4LAmgtr624yzVicR6J6V1 (Production Board, Complete Step dialog, Cancel Order dialog, Orders, Order detail, Resources)
-Vocabulary: `GLOSSARY.md`. Architecture: `docs/adr/0001-django-rest-and-nextjs.md`.
+Vocabulary: [GLOSSARY.md](../GLOSSARY.md). Architecture: [ADR 0001](adr/0001-django-rest-and-nextjs.md). Setup: [README](../README.md).
 
 ## Problem Statement
 
@@ -117,7 +114,7 @@ Every rule is enforced on the server. Master data (**Products**, **Routes**, **S
 ## Implementation Decisions
 
 ### Architecture
-- Monorepo with a Django + Django REST Framework backend on PostgreSQL, and a Next.js + TypeScript frontend (App Router, Tailwind CSS, shadcn/ui, TanStack Query). One `docker compose up` starts Postgres, the backend (migrations and seed run on start) and the frontend. See ADR 0001.
+- Monorepo with a Django + Django REST Framework backend on PostgreSQL, and a Next.js + TypeScript frontend (App Router, Tailwind CSS, TanStack Query). One `docker compose up` starts Postgres, the backend (migrations and seed run on start) and the frontend. See ADR 0001.
 - All business rules live in the backend. The frontend only renders server state and sends commands; it never computes a status.
 - Code names follow `GLOSSARY.md` exactly (`Reservation`, not `Allocation`; `Step`, not `Stage`).
 
@@ -157,7 +154,7 @@ Every rule is enforced on the server. Master data (**Products**, **Routes**, **S
 - A rule violation returns `409 Conflict` with a machine-readable `code` (`invalid_transition`, `capacity_full`, `insufficient_material`, `insufficient_stock`) and details; invalid input returns `400`.
 
 ### Frontend
-- Screens follow the design canvas: Production Board (home), Orders (list plus create form), Order detail, Resources, Complete Step dialog, Cancel Order dialog, and a ⋯ card menu (Hold/Resume, Cancel).
+- Screens: Production Board (home), Orders (list plus create form), Order detail, Resources, Complete Step dialog, Cancel Order dialog, and a ⋯ card menu (Hold/Resume, Cancel).
 - Data via TanStack Query: refetch after every command, and poll the board every 5 seconds.
 - Server `409` details are shown inline (on the card or in the dialog), not as generic errors.
 - UI copy in English.
@@ -165,7 +162,7 @@ Every rule is enforced on the server. Master data (**Products**, **Routes**, **S
 ### Seed data
 - Products: Patient-Specific Implant (Design Review → 3D Printing → Heat Treatment → CNC Finishing → Cleaning & Sterilization → Quality Inspection) and Surgical Guide (Design Review → 3D Printing → Post-processing → Quality Inspection).
 - Resources: Titanium Powder (kg), Resin (L), Argon Gas (m³), Cutting Fluid (L); 3D Printer, Furnace, CNC Machine (h); Engineer, Technician (h).
-- 8–10 Orders (the counts on the design canvas are illustrative) covering every status and step status; at least two overdue; Titanium Powder low enough that one Queued Order is blocked at 3D Printing; at least one Step at full Capacity with a waiting Order; history consistent with Order Events and consumption.
+- 8–10 Orders covering every status and step status; at least two overdue; Titanium Powder low enough that one Queued Order is blocked at 3D Printing; at least one Step at full Capacity with a waiting Order; history consistent with Order Events and consumption.
 
 ## Testing Decisions
 
@@ -181,7 +178,6 @@ Every rule is enforced on the server. Master data (**Products**, **Routes**, **S
   - Order Events: exactly one per successful action, with correct type and Step;
   - concurrency: two parallel Starts on the last Capacity slot (or the last stock) produce one success and one `409`.
 - If time allows: one Playwright end-to-end test of the happy path (create & release → Start → Complete each Step → Completed) through the real UI.
-- No prior art: the repository is empty, so these tests set the pattern.
 
 ## Out of Scope
 

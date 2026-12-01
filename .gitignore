@@ -13,3 +13,4 @@ node_modules/
 skills-lock.json
 CLAUDE.md
 docs/agents/
+.scratch/

@@ -1,95 +1,93 @@
-# Manufacturing Tracking
+# Manufacturing Tracking: glossary
 
-ระบบติดตาม **Order** ที่เดินผ่านลำดับ **Step** ของการผลิต และติดตามการใช้ **Resource** ในแต่ละ **Step**
+Tracks each **Order** as it moves through a sequence of production **Steps**, and the **Resources** each Step consumes. Code, UI and docs use these words exactly; the _Avoid_ lists the synonyms that are not used.
 
-## Language
-
-### โครงสร้างการผลิต
+## Production structure
 
 **Product**:
-สินค้าที่ผลิตได้ แต่ละ **Product** ผูกกับ **Route** หนึ่งเส้น
+Something that can be made. Each Product follows one **Route**.
 _Avoid_: Item, SKU
 
 **Route**:
-ลำดับ **Step** ที่กำหนดไว้ตายตัวสำหรับผลิต **Product** หนึ่ง
+The fixed sequence of **Steps** used to make one **Product**.
 _Avoid_: Workflow, pipeline, process
 
 **Step**:
-ขั้นตอนการทำงานหนึ่งขั้นใน **Route** ซึ่งกำหนด **Standard Consumption** และ **Capacity** ของตัวเอง
+One stage of work in a **Route**, with its own **Standard Consumption** and **Capacity**.
 _Avoid_: Stage, station, phase
 
 **Capacity**:
-จำนวน **Order** สูงสุดที่ **Step** หนึ่งทำพร้อมกันได้ในสถานะ **In Progress**
+The maximum number of **Orders** a Step can have **In Progress** at the same time.
 _Avoid_: Slot, limit
 
-### Order
+## Order
 
 **Order**:
-คำสั่งผลิต **Product** จำนวนหนึ่ง (quantity) ซึ่งเคลื่อนผ่านทุก **Step** ใน **Route** ทั้งใบ ไม่แบ่งล็อต
+An instruction to make a quantity of one **Product**. The whole Order moves through every Step of the Route together; it is never split into lots.
 _Avoid_: Job, work order, ticket
 
 **Order Status**:
-สถานะของ **Order** ทั้งใบ มีค่า Pending, In Production, On Hold, Completed หรือ Cancelled
+The state of the Order as a whole: Pending, In Production, On Hold, Completed or Cancelled.
 
 **Release**:
-การปล่อย **Order** ที่เป็น Pending เข้าไลน์ผลิต โดยเข้าไปเป็น **Queued** ที่ **Step** แรกของ **Route**
+Putting a Pending Order onto the line, where it becomes **Queued** at the first Step of its Route.
 _Avoid_: Submit, launch
 
 **Due Date**:
-วันที่ **Order** ควรผลิตเสร็จ ถ้าเลยวันนี้ไปแล้วแต่ **Order** ยังไม่ Completed ถือว่า overdue
+The date the Order should be finished. An Order past its Due Date and not yet Completed is overdue.
 
 **On Hold**:
-**Order** ที่ถูกพักไว้ขณะเป็น **Queued** และจะกลับไปเป็น **Queued** ที่ **Step** เดิมเมื่อ resume
+An Order paused while **Queued**. When resumed it is Queued again at the same Step.
 
 **Step Status**:
-สถานะของ **Order** ภายใน **Step** ปัจจุบัน มีค่า **Queued**, **In Progress** หรือ **Done**
+The state of the Order within its current Step: **Queued**, **In Progress** or **Done**.
 
 **Queued**:
-**Order** มาถึง **Step** แล้วแต่ยังไม่เริ่มงาน
+The Order has reached the Step but work has not started.
 
 **In Progress**:
-**Order** กำลังถูกทำงานใน **Step** และกำลังใช้ **Resource**
+The Order is being worked on at the Step and is using **Resources**.
 
 **Done**:
-**Order** ทำงานใน **Step** เสร็จแล้ว จากนั้นเดินไปเข้า **Queued** ของ **Step** ถัดไป หรือ **Order** เป็น Completed ถ้าเป็น **Step** สุดท้าย
+The Order has finished the Step. It then becomes Queued at the next Step, or Completed if this was the last Step.
 
 **Order Event**:
-บันทึกการเปลี่ยนสถานะของ **Order** หนึ่งครั้งพร้อมเวลา รวมกันเป็นประวัติที่ใช้ตรวจย้อนหลังได้
+One recorded change of an Order's state, with its time. Together they form the history used for tracing.
 _Avoid_: Log, audit entry
 
-### Resource
+## Resource
 
 **Resource**:
-สิ่งที่ **Step** ใช้ไปในการผลิต มี 3 ชนิด คือ **Material**, **Machine** และ **Labour**
+What a Step uses up in production. There are three types: **Material**, **Machine** and **Labour**.
 
 **Material**:
-**Resource** สิ้นเปลืองที่มีสต็อกและหมดไปเมื่อใช้ นับเป็นหน่วย เช่น kg หรือชิ้น
+A consumable Resource held in stock and used up, counted in units such as kg or litres.
 _Avoid_: Raw material, inventory item
 
 **On Hand**:
-ยอด **Material** ที่มีอยู่จริงในสต็อก ยอดนี้ลดลงเมื่อมี **Actual Consumption** เท่านั้น
+The amount of a Material actually in stock. It only goes down when **Actual Consumption** is recorded.
 
 **Reservation**:
-ยอด **Material** ที่ถูกกันไว้ให้ **Order** ตอนเริ่ม **In Progress** ตามค่า **Standard Consumption** และจะถูกปล่อยคืนเมื่อ **Done** หรือเมื่อ **Order** ถูก Cancelled
+Material set aside for an Order when it goes **In Progress**, based on **Standard Consumption**. It is released when the Step is **Done** or the Order is Cancelled.
 _Avoid_: Allocation, hold
 
 **Available**:
-ยอด **On Hand** ลบด้วย **Reservation** ทั้งหมด เป็นยอดที่ **Order** ใหม่จองได้
+**On Hand** minus all active **Reservations**: the amount a new Order can still reserve.
 
 **Machine**:
-**Resource** ที่เป็นเวลาเครื่องจักร นับเป็นชั่วโมงเครื่อง
+A Resource measured in machine hours.
 
 **Labour**:
-**Resource** ที่เป็นเวลาแรงงาน นับเป็นชั่วโมงคน
+A Resource measured in person hours.
 _Avoid_: Worker, staff, manpower
 
 **Standard Consumption**:
-ปริมาณ **Resource** ที่ **Step** คาดว่าจะใช้ต่อ **Product** หนึ่งหน่วย
+The amount of a Resource a Step is expected to use per unit of Product.
 _Avoid_: BOM, planned usage
 
 **Actual Consumption**:
-ปริมาณ **Resource** ที่ใช้จริงเมื่อ **Order** จบ **Step** ซึ่งผู้ใช้ยืนยันหรือแก้จากค่าที่คำนวณจาก **Standard Consumption**
+The amount of a Resource really used when an Order finishes a Step, confirmed or corrected by the user from the value prefilled from Standard Consumption.
 _Avoid_: Usage, consumed
 
 **Variance**:
-ส่วนต่างระหว่าง **Actual Consumption** กับ **Standard Consumption** × quantity ของ **Order**
+Actual Consumption minus Standard Consumption × the Order's quantity.
