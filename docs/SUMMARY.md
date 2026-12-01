@@ -42,11 +42,4 @@ Python 3.12, Django 5.1, DRF and PostgreSQL 16 on the backend. Next.js 16, React
 
 ## 6. How AI tools were used
 
-I built this with Claude Code, following a structured process:
-
-1. The AI questioned the brief one decision at a time, and I made each decision.
-2. It drew a design of every screen, which I adjusted.
-3. It wrote the spec and the tickets, which I approved.
-4. It implemented each ticket test-first, and I reviewed each one before the next.
-
-I checked the output rather than trusting it. For example, a concurrency test passed even with its lock removed, so it was rewritten until it failed without the lock. A seed that overwrote Admin edits was fixed. A Next.js version with known vulnerabilities was upgraded. The domain decisions, the scope and the final review are mine; the AI drafted the code, the tests and the documents.
+I built this with Claude Code. The AI asked design questions one at a time and I made every decision. It then drafted the spec, the screens, and the code and tests (test-first), and I reviewed each step. I checked its output rather than trusting it: for example, a concurrency test that still passed with its lock removed was rewritten until it failed without the lock.
