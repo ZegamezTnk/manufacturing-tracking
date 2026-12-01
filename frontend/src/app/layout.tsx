@@ -10,7 +10,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Line Tracker",
+  title: "Manufacturing Tracking",
   description: "Track Orders through manufacturing Steps and the Resources they consume.",
 };
 

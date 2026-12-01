@@ -24,8 +24,8 @@ export function Sidebar() {
           </svg>
         </div>
         <div className="flex flex-col">
-          <span className="text-[15px] font-bold">Line Tracker</span>
-          <span className="text-xs text-muted">Manufacturing prototype</span>
+          <span className="text-[15px] font-bold">Manufacturing Tracking</span>
+          <span className="text-xs text-muted">Prototype</span>
         </div>
       </div>
 
