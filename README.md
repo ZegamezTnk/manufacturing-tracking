@@ -5,8 +5,6 @@ A prototype that tracks each **Order** through its **Product**'s **Route** of **
 - One-page summary (requirements, spec, design, user manual, how AI was used): [docs/SUMMARY.md](docs/SUMMARY.md)
 - Vocabulary: [GLOSSARY.md](GLOSSARY.md) · Architecture decision: [docs/adr/0001-django-rest-and-nextjs.md](docs/adr/0001-django-rest-and-nextjs.md)
 - Functional spec (user stories, state rules, API contract): [docs/SPEC.md](docs/SPEC.md)
-- Built with Claude Code and the [mattpocock/skills](https://github.com/mattpocock/skills) engineering skills; see [How AI tools were used](docs/SUMMARY.md#6-how-ai-tools-were-used).
-
 ## Stack
 
 Django 5.1 + Django REST Framework on PostgreSQL 16 · Next.js 16 (React 19, TypeScript, TanStack Query, Tailwind CSS) · pytest · Docker Compose.
